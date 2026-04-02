@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>FNAF Browser Game</title>
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+#office {
+    width: 100%;
+    height: 80vh;
+    background: url('https://i.imgur.com/8bKQ8lF.jpg') center/cover;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 18px;
+}
+
+#power {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Noc 1</h1>
+
+<div id="office"></div>
+
+<div>
+    <button onclick="toggleLeft()">Lewe drzwi</button>
+    <button onclick="toggleRight()">Prawe drzwi</button>
+    <button onclick="toggleCamera()">Kamera</button>
+</div>
+
+<p id="power">Energia: 100%</p>
+
+<script>
+let power = 100;
+let leftDoor = false;
+let rightDoor = false;
+
+setInterval(() => {
+    power--;
+    document.getElementById("power").innerText = "Energia: " + power + "%";
+
+    if (power <= 0) {
+        alert("Brak energii! Przegrałeś!");
+        location.reload();
+    }
+}, 1000);
+
+function toggleLeft() {
+    leftDoor = !leftDoor;
+    alert("Lewe drzwi: " + (leftDoor ? "zamknięte" : "otwarte"));
+}
+
+function toggleRight() {
+    rightDoor = !rightDoor;
+    alert("Prawe drzwi: " + (rightDoor ? "zamknięte" : "otwarte"));
+}
+
+function toggleCamera() {
+    alert("System kamer (jeszcze pusty)");
+}
+</script>
+
+</body>
+</html>
